@@ -1,5 +1,5 @@
 FactoryBot.define do
   factory :cost_center do
-    description { %w[MATRICULA MENSALIDADE MATERIAL TRANSPORTE].sample }
+    sequence(:description) { |n| "Cost Center #{n}" }
   end
 end
