@@ -10,9 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_07_203018) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_07_210856) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "charges", force: :cascade do |t|
+    t.decimal "amount", precision: 10, scale: 2
+    t.datetime "created_at", null: false
+    t.date "due_date"
+    t.string "payment_code"
+    t.integer "payment_method"
+    t.bigint "payment_plan_id", null: false
+    t.integer "status"
+    t.datetime "updated_at", null: false
+    t.index ["payment_plan_id"], name: "index_charges_on_payment_plan_id"
+  end
 
   create_table "cost_centers", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -36,6 +48,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_07_203018) do
     t.index ["financial_responsible_id"], name: "index_payment_plans_on_financial_responsible_id"
   end
 
+  add_foreign_key "charges", "payment_plans"
   add_foreign_key "payment_plans", "cost_centers"
   add_foreign_key "payment_plans", "financial_responsibles"
 end
