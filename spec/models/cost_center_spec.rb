@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe CostCenter, type: :model do
   describe 'Validations' do
-    subject { FactoryBot.build(:cost_center) }
+    subject { build(:cost_center) }
 
     it 'is valid with valid attributes' do
       expect(subject).to be_valid
@@ -15,8 +15,8 @@ RSpec.describe CostCenter, type: :model do
     end
 
     it 'is invalid with a duplicate description' do
-      FactoryBot.create(:cost_center, description: 'MATRICULA')
-      duplicate = FactoryBot.build(:cost_center, description: 'MATRICULA')
+      create(:cost_center, description: 'MATRICULA')
+      duplicate = build(:cost_center, description: 'MATRICULA')
 
       expect(duplicate).not_to be_valid
       expect(duplicate.errors[:description]).to include("has already been taken")
