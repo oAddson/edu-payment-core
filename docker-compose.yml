@@ -20,7 +20,6 @@ services:
     ports:
       - "3000:3000"
     environment:
-      RAILS_ENV: development
       POSTGRES_HOST: db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
