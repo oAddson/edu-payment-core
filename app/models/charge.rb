@@ -1,5 +1,6 @@
 class Charge < ApplicationRecord
   belongs_to :payment_plan
+  has_many :payments, dependent: :destroy
 
   validates :amount, presence: true, numericality: { greater_than: 0 }
   validates :due_date, presence: true
