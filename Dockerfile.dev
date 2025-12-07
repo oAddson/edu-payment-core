@@ -1,0 +1,45 @@
+ARG RUBY_VERSION=3.3.8
+FROM docker.io/library/ruby:$RUBY_VERSION-slim
+
+# Define o diretório de trabalho
+WORKDIR /rails
+
+# Instala dependências do sistema necessárias para desenvolvimento
+# build-essential, git, libpq-dev (para postgres), curl
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+    build-essential \
+    git \
+    libpq-dev \
+    libvips \
+    pkg-config \
+    curl \
+    libyaml-dev \
+    bash \
+    && rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+# Configurações de ambiente para desenvolvimento
+ENV RAILS_ENV="development" \
+    BUNDLE_PATH="/usr/local/bundle" \
+    BUNDLE_WITHOUT="" 
+
+# Instala as gems
+# Copiamos apenas os arquivos de gem primeiro para aproveitar o cache do Docker
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+# Copia o restante do código
+COPY . .
+
+# Expõe a porta padrão do Rails
+EXPOSE 3000
+
+# Script de entrada para corrigir problema de PID do servidor
+COPY bin/docker-entrypoint /rails/bin/
+RUN chmod +x /rails/bin/docker-entrypoint
+
+# Define o entrypoint
+ENTRYPOINT ["/rails/bin/docker-entrypoint"]
+
+# Comando padrão para subir o servidor ouvindo em todos os IPs
+CMD ["./bin/rails", "server", "-b", "0.0.0.0"]
