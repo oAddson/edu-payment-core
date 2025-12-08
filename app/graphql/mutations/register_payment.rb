@@ -21,9 +21,16 @@ module Mutations
           errors: []
         }
       else
+        error_messages = if service.errors.respond_to?(:full_messages)
+                           service.errors.full_messages
+                         elsif service.errors.is_a?(Hash)
+                           service.errors.values.flatten
+                         else
+                           Array(service.errors)
+                         end
         {
           payment: nil,
-          errors: service.errors.is_a?(Hash) ? service.errors.values.flatten : service.errors
+          errors: error_messages
         }
       end
     end

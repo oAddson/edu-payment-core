@@ -14,6 +14,43 @@ RSpec.describe Payment, type: :model do
       expect(payment).not_to be_valid
       expect(payment.errors[:base]).to include("Cannot pay a cancelled charge")
     end
+
+    it 'does not allow payment for already paid charges' do
+      # Cria uma cobrança já paga
+      paid_charge = create(:charge, status: :paga)
+      
+      payment = build(:payment, charge: paid_charge)
+      
+      expect(payment).not_to be_valid
+      expect(payment.errors[:base]).to include("Charge is already fully paid")
+    end
+
+    it 'does not allow payment amount greater than remaining balance' do
+      # Cobrança de R$ 100.00
+      charge = create(:charge, amount: 100.00)
+      
+      # Tenta pagar R$ 100.01
+      payment = build(:payment, charge: charge, amount: 100.01)
+      
+      expect(payment).not_to be_valid
+      expect(payment.errors[:amount]).to include("cannot exceed remaining balance of 100.0")
+    end
+
+    it 'allows partial payment respecting the balance' do
+      # Cobrança de R$ 100.00
+      charge = create(:charge, amount: 100.00)
+      
+      # Já pagou R$ 50.00 antes
+      create(:payment, charge: charge, amount: 50.00)
+      
+      # Tenta pagar R$ 60.00 (Total seria 110, deve falhar)
+      over_payment = build(:payment, charge: charge, amount: 60.00)
+      expect(over_payment).not_to be_valid
+      
+      # Tenta pagar R$ 50.00 (Total 100, deve passar)
+      exact_payment = build(:payment, charge: charge, amount: 50.00)
+      expect(exact_payment).to be_valid
+    end
   end
 
   describe 'Callbacks' do
