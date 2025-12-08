@@ -8,11 +8,11 @@ RSpec.describe PaymentPlans::Create do
     context 'with valid params' do
       let(:params) do
         {
-          responsavelId: responsible.id,
-          centroDeCusto: cost_center.id,
+          responsavel_id: responsible.id,
+          centro_de_custo: cost_center.id,
           cobrancas: [
-            { valor: 100.00, dataVencimento: '2025-10-10', metodoPagamento: 'BOLETO' },
-            { valor: 200.00, dataVencimento: '2025-11-10', metodoPagamento: 'PIX' }
+            { valor: 100.00, data_vencimento: '2025-10-10', metodo_pagamento: 'BOLETO' },
+            { valor: 200.00, data_vencimento: '2025-11-10', metodo_pagamento: 'PIX' }
           ]
         }
       end
@@ -30,8 +30,8 @@ RSpec.describe PaymentPlans::Create do
     context 'with invalid params' do
       let(:params) do
         {
-          responsavelId: responsible.id,
-          centroDeCusto: nil,
+          responsavel_id: responsible.id,
+          centro_de_custo: nil,
           cobrancas: []
         }
       end

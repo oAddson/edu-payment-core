@@ -13,6 +13,6 @@ class PaymentsController < ApplicationController
   private
 
   def payment_params
-    params.permit(:valor, :amount, :dataPagamento, :payment_date)
+    params.permit(:valor, :amount, :data_pagamento, :payment_date)
   end
 end

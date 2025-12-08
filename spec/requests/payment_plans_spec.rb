@@ -8,18 +8,18 @@ RSpec.describe "PaymentPlans", type: :request do
     context "with valid parameters" do
       let(:valid_params) do
         {
-          responsavelId: responsible.id,
-          centroDeCusto: cost_center.id,
+          responsavel_id: responsible.id,
+          centro_de_custo: cost_center.id,
           cobrancas: [
             {
               valor: 500.00,
-              dataVencimento: "2025-03-10",
-              metodoPagamento: "BOLETO"
+              data_vencimento: "2025-03-10",
+              metodo_pagamento: "BOLETO"
             },
             {
               valor: 500.00,
-              dataVencimento: "2025-04-10",
-              metodoPagamento: "PIX"
+              data_vencimento: "2025-04-10",
+              metodo_pagamento: "PIX"
             }
           ]
         }
@@ -35,15 +35,15 @@ RSpec.describe "PaymentPlans", type: :request do
         
         json = JSON.parse(response.body)
         expect(json['id']).to be_present
-        expect(json['total_amount']).to eq("1000.0") # 500 + 500
+        expect(json['totalAmount']).to eq("1000.0") # 500 + 500
       end
     end
 
     context "with invalid parameters" do
       let(:invalid_params) do
         {
-          responsavelId: nil, # Inválido
-          centroDeCusto: cost_center.id,
+          responsavel_id: nil, # Inválido
+          centro_de_custo: cost_center.id,
           cobrancas: []
         }
       end
@@ -73,8 +73,8 @@ RSpec.describe "PaymentPlans", type: :request do
       
       expect(json['id']).to eq(plan.id)
 
-      expect(json['financial_responsible']['id']).to eq(responsible.id)
-      expect(json['cost_center']['id']).to eq(cost_center.id)
+      expect(json['financialResponsible']['id']).to eq(responsible.id)
+      expect(json['costCenter']['id']).to eq(cost_center.id)
       expect(json['charges'].size).to eq(1)
     end
   end
