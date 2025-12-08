@@ -22,6 +22,6 @@ class PaymentPlansController < ApplicationController
   private
 
   def create_params
-    params.permit(:responsavelId, :centroDeCusto, cobrancas: [:valor, :dataVencimento, :metodoPagamento])
+    params.permit(:responsavel_id, :centro_de_custo, cobrancas: [:valor, :data_vencimento, :metodo_pagamento])
   end
 end

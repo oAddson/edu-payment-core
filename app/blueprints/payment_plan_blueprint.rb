@@ -1,4 +1,6 @@
 class PaymentPlanBlueprint < Blueprinter::Base
+  transform LowerCamelTransformer
+
   identifier :id
   field :total_amount
 

@@ -1,4 +1,6 @@
 class ChargeBlueprint < Blueprinter::Base
+  transform LowerCamelTransformer
+
   identifier :id
   fields :amount, :due_date, :payment_method, :status, :payment_code
 

@@ -26,8 +26,8 @@ module PaymentPlans
 
     def build_plan
       PaymentPlan.new(
-        financial_responsible_id: params[:responsavelId],
-        cost_center_id: params[:centroDeCusto],
+        financial_responsible_id: params[:responsavel_id],
+        cost_center_id: params[:centro_de_custo],
         charges_attributes: build_charges_attributes
       )
     end
@@ -38,8 +38,8 @@ module PaymentPlans
       params[:cobrancas].map do |cobranca|
         {
           amount: cobranca[:valor],
-          due_date: cobranca[:dataVencimento],
-          payment_method: cobranca[:metodoPagamento]&.downcase,
+          due_date: cobranca[:data_vencimento],
+          payment_method: cobranca[:metodo_pagamento]&.downcase,
           status: :emitida
         }
       end
