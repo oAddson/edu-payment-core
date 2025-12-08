@@ -3,4 +3,5 @@ class FinancialResponsible < ApplicationRecord
   validates :cpf_cnpj, presence: true, uniqueness: true
 
   has_many :payment_plans, dependent: :destroy
+  has_many :charges, through: :payment_plans
 end

@@ -7,6 +7,12 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   resources :cost_centers, only: [:index, :create]
+  resources :financial_responsibles, only: [:create, :show] do
+    member do
+      get 'payment_plans', to: 'financial_responsibles#list_payment_plans'
+      get 'charges', to: 'financial_responsibles#list_charges'
+    end
+  end
   # Defines the root path route ("/")
   # root "posts#index"
 end
