@@ -1,0 +1,308 @@
+{
+	"info": {
+		"_postman_id": "9b322241-d641-43e8-a2db-a55f41abfbb1",
+		"name": "Rails Tech Test API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50638185",
+		"_collection_link": "https://oaddson-5b256de2-8194962.postman.co/workspace/Addson-Coutinho's-Workspace~21e308b7-5809-47d1-8642-416cfd2cc641/collection/50638185-9b322241-d641-43e8-a2db-a55f41abfbb1?action=share&source=collection_link&creator=50638185"
+	},
+	"item": [
+		{
+			"name": "cost_centers",
+			"item": [
+				{
+					"name": "List cost centers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/cost_centers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cost_centers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create cost center",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cost_center\": {\n    \"description\": \"Example\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/cost_centers",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cost_centers"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "financial_responsibles",
+			"item": [
+				{
+					"name": "Create financial responsible",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"financial_responsible\": {\n    \"name\": \"John Doe\",\n    \"cpf_cnpj\": \"07199472668\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/financial_responsibles",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"financial_responsibles"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get financial responsible",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/financial_responsibles/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"financial_responsibles",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Fetch a financial responsible by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "List payment plans for financial responsible",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/financial_responsibles/:id/payment_plans",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"financial_responsibles",
+								":id",
+								"payment_plans"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List charges for financial responsible",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/financial_responsibles/:id/charges",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"financial_responsibles",
+								":id",
+								"charges"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "payment_plans",
+			"item": [
+				{
+					"name": "Create payment plan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"responsavelId\": 49,\n    \"centroDeCusto\": 122,\n    \"cobrancas\": [\n    {\n        \"valor\": 2000.0, \"dataVencimento\": \"2025-01-31\", \"metodoPagamento\": \"boleto\"}\n    ]\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/payment_plans",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"payment_plans"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get payment plan",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/payment_plans/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"payment_plans",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get payment plan total",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/payment_plans/:id/total",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"payment_plans",
+								":id",
+								"total"
+							],
+							"variable": [
+								{
+									"key": "id"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "charges",
+			"item": [
+				{
+					"name": "Create payment for charge",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"payment\": {\n      \"valor\": 100.0,\n      \"amount\": 100.0,\n      \"dataPagamento\": \"2025-02-01\",\n      \"payment_date\": \"2025-02-01\"\n    }\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/charges/:charge_id/payments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"charges",
+								":charge_id",
+								"payments"
+							],
+							"variable": [
+								{
+									"key": "charge_id"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Collection-level tests can be added per request if needed"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000"
+		}
+	]
+}
