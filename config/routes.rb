@@ -13,6 +13,11 @@ Rails.application.routes.draw do
       get 'charges', to: 'financial_responsibles#list_charges'
     end
   end
+  resources :payment_plans, only: [:create, :show] do
+    member do
+      get 'total'
+    end
+  end
   # Defines the root path route ("/")
   # root "posts#index"
 end
