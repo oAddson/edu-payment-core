@@ -37,6 +37,23 @@ RSpec.describe "FinancialResponsibles", type: :request do
     end
   end
 
+  describe "GET /financial_responsibles/:id/charges with filters" do
+    it "filters by status" do
+      responsible = create(:financial_responsible)
+      plan = create(:payment_plan, financial_responsible: responsible)
+      
+      create(:charge, payment_plan: plan, status: :paga)
+      create(:charge, payment_plan: plan, status: :emitida)
+
+      # Busca apenas as pagas
+      get "/financial_responsibles/#{responsible.id}/charges?status=paga"
+
+      json = JSON.parse(response.body)
+      expect(json.size).to eq(1)
+      expect(json.first['status']).to eq('paga')
+    end
+  end
+
   describe "GET /financial_responsibles/:id/charges" do
     it "lists charges for the responsible" do
       responsible = create(:financial_responsible)

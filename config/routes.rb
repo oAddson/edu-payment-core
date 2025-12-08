@@ -15,6 +15,7 @@ Rails.application.routes.draw do
     member do
       get 'payment_plans', to: 'financial_responsibles#list_payment_plans'
       get 'charges', to: 'financial_responsibles#list_charges'
+      get 'charges/count', to: 'financial_responsibles#count_charges'
     end
   end
   resources :payment_plans, only: [:create, :show] do

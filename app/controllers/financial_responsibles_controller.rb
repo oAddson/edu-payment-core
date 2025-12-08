@@ -1,5 +1,5 @@
 class FinancialResponsiblesController < ApplicationController
-  before_action :set_responsible, only: [:show, :list_payment_plans, :list_charges]
+  before_action :set_responsible, only: [:show, :list_payment_plans, :list_charges, :count_charges]
 
   def create
     @responsible = FinancialResponsible.new(responsible_params)
@@ -9,6 +9,11 @@ class FinancialResponsiblesController < ApplicationController
     else
       render json: @responsible.errors, status: :unprocessable_content
     end
+  end
+
+  def count_charges
+    total = @responsible.charges.count
+    render json: { quantity: total }
   end
 
   def show
@@ -23,6 +28,14 @@ class FinancialResponsiblesController < ApplicationController
 
   def list_charges
     charges = @responsible.charges
+
+    if params[:status].present?
+      charges = charges.where(status: params[:status].downcase)
+    end
+
+    if params[:vencimento].present?
+      charges = charges.where(due_date: params[:vencimento])
+    end
 
     render json: ChargeBlueprint.render(charges)
   end
