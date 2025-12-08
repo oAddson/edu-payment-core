@@ -18,6 +18,9 @@ Rails.application.routes.draw do
       get 'total'
     end
   end
+  resources :charges, only: [] do
+    resources :payments, only: [:create]
+  end
   # Defines the root path route ("/")
   # root "posts#index"
 end
